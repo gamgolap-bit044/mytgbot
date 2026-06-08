@@ -23,6 +23,7 @@ import {
   startAddStock,
   handleAdminAddStock,
   listStock,
+  showSalesReport,
   showPendingOrders,
   approveOrder,
   rejectOrder,
@@ -64,12 +65,13 @@ export function setupBot() {
       `/start - Open store\n` +
       `/help - Help\n` +
       (isAdmin(ctx.from.id)
-        ? `\nAdmin:\n/admin\n/addproduct\n/setbinanceuid UID\n/setchannel @channel https://t.me/channel on\n/setlowstock 3\n/seed\n/cancel`
+        ? `\nAdmin:\n/admin\n/sales\n/addproduct\n/setbinanceuid UID\n/setchannel @channel https://t.me/channel on\n/setlowstock 3\n/seed\n/cancel`
         : '');
     await ctx.reply(text);
   });
 
   bot.command('admin', async (ctx) => showAdminPanel(ctx));
+  bot.command('sales', async (ctx) => showSalesReport(ctx));
   bot.command('addproduct', async (ctx) => startAddProduct(ctx));
   bot.command('setbinanceuid', async (ctx) => handleSetBinanceUid(ctx));
   bot.command('setchannel', async (ctx) => handleSetChannel(ctx));
@@ -104,6 +106,7 @@ export function setupBot() {
   bot.action('adm:add_stock_choose', async (ctx) => chooseProductForStock(ctx));
   bot.action('adm:pending', async (ctx) => showPendingOrders(ctx));
   bot.action('adm:stock', async (ctx) => listStock(ctx));
+  bot.action('adm:sales', async (ctx) => showSalesReport(ctx));
   bot.action('adm:products', async (ctx) => listProductsAdmin(ctx));
   bot.action('adm:settings', async (ctx) => showSettings(ctx));
   bot.action('adm:broadcast', async (ctx) => startBroadcast(ctx));

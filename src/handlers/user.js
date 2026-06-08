@@ -59,7 +59,7 @@ export async function showHome(ctx, edit = false) {
   const text =
     `🛍 <b>${escHtml(storeName)}</b>\n\n` +
     `📢 <b>Stock Announcement</b>\n` +
-    `Latest stock update পেতে channel join করুন.\n\n` +
+    `Join our stock announcement channel to get the latest stock updates.\n\n` +
     `👇 <b>Choose a product:</b>`;
 
   const rows = [];
@@ -153,7 +153,7 @@ export async function startBuy(ctx, productId) {
     `💳 <b>Payment Method: Binance Pay</b>\n` +
     `UID: <code>${escHtml(uid || 'ADMIN_UID_NOT_SET')}</code>\n\n` +
     `${escHtml(note)}\n\n` +
-    `Payment complete হলে <b>I Paid</b> click করে Binance Order ID / Transaction ID দিন.`;
+    `After completing payment, click <b>I Paid</b> and send your Binance Pay Order ID / Transaction ID.`;
 
   await ctx.reply(text, {
     parse_mode: 'HTML',

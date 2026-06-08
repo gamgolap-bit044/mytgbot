@@ -8,7 +8,7 @@ const orderSchema = new mongoose.Schema(
     username: { type: String, default: '' },
     fullName: { type: String, default: '' },
     priceText: { type: String, default: '' },
-    invoiceTxId: { type: String, default: '', index: true },
+    invoiceTxId: { type: String, default: '' },
     status: {
       type: String,
       enum: ['awaiting_txid', 'pending', 'approved', 'rejected', 'cancelled'],

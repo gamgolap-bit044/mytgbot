@@ -34,8 +34,9 @@ export async function showAdminPanel(ctx, edit = false) {
   const rows = [
     [button('➕ Add Product', 'adm:add_product'), button('📦 Add Stock', 'adm:add_stock_choose')],
     [button('📋 Pending Orders', 'adm:pending'), button('📊 Stock List', 'adm:stock')],
-    [button('✏️ Manage Products', 'adm:products'), button('⚙️ Settings', 'adm:settings')],
-    [button('📢 Broadcast', 'adm:broadcast'), button('⬅️ Store Home', 'home')]
+    [button('📈 Sales Report', 'adm:sales'), button('✏️ Manage Products', 'adm:products')],
+    [button('⚙️ Settings', 'adm:settings'), button('📢 Broadcast', 'adm:broadcast')],
+    [button('⬅️ Store Home', 'home')]
   ];
 
   if (edit && ctx.callbackQuery?.message) {
@@ -227,6 +228,45 @@ export async function listStock(ctx) {
     text += `${p.logoEmoji || '📦'} <b>${escHtml(p.name)}</b>\nAvailable: ${available} | Sold: ${sold}\n\n`;
   }
   await ctx.reply(text || 'No stock.', { parse_mode: 'HTML', ...inlineKeyboard([[button('⬅️ Admin Panel', 'adm:panel')]]) });
+}
+
+export async function showSalesReport(ctx) {
+  if (!adminOnly(ctx)) return;
+  await safeAnswer(ctx);
+
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
+
+  const totalSales = await Order.countDocuments({ status: 'approved' });
+  const todaySales = await Order.countDocuments({ status: 'approved', approvedAt: { $gte: startOfToday } });
+  const pending = await Order.countDocuments({ status: 'pending' });
+  const rejected = await Order.countDocuments({ status: 'rejected' });
+
+  const products = await Product.find().sort({ sortOrder: 1, createdAt: 1 }).lean();
+
+  let text =
+    `📈 <b>Sales Report</b>\n\n` +
+    `Total sold until now: <b>${totalSales}</b>\n` +
+    `Sold today: <b>${todaySales}</b>\n` +
+    `Pending orders: <b>${pending}</b>\n` +
+    `Rejected orders: <b>${rejected}</b>\n\n` +
+    `<b>Product-wise sales:</b>\n`;
+
+  if (!products.length) {
+    text += `No products found.`;
+  } else {
+    for (const p of products) {
+      const sold = await Order.countDocuments({ product: p._id, status: 'approved' });
+      const soldToday = await Order.countDocuments({ product: p._id, status: 'approved', approvedAt: { $gte: startOfToday } });
+      const available = await StockItem.countDocuments({ product: p._id, status: 'available' });
+      text += `\n${p.logoEmoji || '📦'} <b>${escHtml(p.name)}</b>\nSold: <b>${sold}</b> | Today: <b>${soldToday}</b> | Stock: <b>${available}</b>\n`;
+    }
+  }
+
+  await ctx.reply(text, {
+    parse_mode: 'HTML',
+    ...inlineKeyboard([[button('🔄 Refresh', 'adm:sales')], [button('⬅️ Admin Panel', 'adm:panel')]])
+  });
 }
 
 export async function showPendingOrders(ctx) {
