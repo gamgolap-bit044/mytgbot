@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: telegram-digital-store-bot
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: STOCK_SECRET_KEY
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
+      - key: WEBHOOK_PATH
+        value: /telegram/webhook
+      - key: STORE_NAME
+        value: Shimul Digital Store
+      - key: LOW_STOCK_THRESHOLD
+        value: 3

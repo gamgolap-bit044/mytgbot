@@ -1,0 +1,22 @@
+{
+  "name": "telegram-digital-store-bot",
+  "version": "1.0.0",
+  "description": "Telegram digital product selling bot with Binance Pay manual approval, MongoDB stock, and admin panel.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && find src -name '*.js' -print0 | xargs -0 -n1 node --check"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5",
+    "nanoid": "^5.0.9",
+    "telegraf": "^4.16.3"
+  }
+}
